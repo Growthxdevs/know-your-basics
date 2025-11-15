@@ -1,0 +1,62 @@
+/* Custom neon glow styles */
+@keyframes pulse-neon {
+  0%,
+  100% {
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  }
+  50% {
+    box-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff;
+  }
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+.neon-text {
+  color: #ffffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 20px #00ffff;
+}
+
+.neon-button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #00ffff;
+  background-color: #121212;
+  color: #00ffff;
+  transition: all 0.3s;
+}
+
+.neon-button:hover {
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  background-color: rgba(0, 255, 255, 0.1);
+}
+
+.neon-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 255, 255, 0.2);
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.neon-button:hover::before {
+  opacity: 1;
+}
